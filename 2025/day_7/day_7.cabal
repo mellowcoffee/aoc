@@ -1,0 +1,8 @@
+cabal-version: 3.16
+name:          day7
+version:       0
+
+executable day7
+  main-is:          main.hs
+  build-depends:    base, containers, array
+  default-language: GHC2021
