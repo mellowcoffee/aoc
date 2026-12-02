@@ -1,25 +1,5 @@
 import Data.Array
 
--- sample :: String
--- sample = unlines 
---     [ ".......S......."
---     , "..............."
---     , ".......^......."
---     , "..............."
---     , "......^.^......"
---     , "..............."
---     , ".....^.^.^....."
---     , "..............."
---     , "....^.^...^...."
---     , "..............."
---     , "...^.^...^.^..."
---     , "..............."
---     , "..^...^.....^.."
---     , "..............."
---     , ".^.^.^.^.^...^."
---     , "..............."
---     ]
-
 type Pos = (Int, Int)
 
 -- [Note] Idiomatically, we should be separating the input grid, and the state of the simulation, here the two are amalgamated
@@ -28,8 +8,8 @@ data Cell = Normal Int
           deriving (Show, Eq)
 
 beam :: Cell -> Int
-beam  (Normal n)   = n
-beam  (Splitter _) = 0
+beam (Normal n)   = n
+beam (Splitter _) = 0
 
 isSplitter :: Cell -> Bool
 isSplitter (Splitter _) = True
@@ -54,11 +34,11 @@ parse str = let
     cell '.' = Normal 0
     cell 'S' = Normal 1
     cell '^' = Splitter 0
-    cell c   = error ("unexpected character " ++ show c)
+    cell c   = error ("unexpected character " <> show c)
     cells = do
         (row, line) <- zip [1..] xs
         (col, char) <- zip [1..] line
-        pure $ ((row, col), cell char)
+        pure ((row, col), cell char)
     in array ((1,1), dim) cells
 
 tick :: GridState -> Int -> GridState
@@ -90,8 +70,7 @@ timelines GridState{grid} =
     
 main :: IO ()
 main = do
-    -- let parsed = parse sample
     parsed <- parse <$> readFile "./input.txt"
     let final = run parsed
-    putStrLn $ "Part one: " ++ (show $ splits final)
-    putStrLn $ "Part two: " ++ (show $ timelines final)
+    putStrLn $ "Part one: " <> show (splits final)
+    putStrLn $ "Part two: " <> show (timelines final)
